@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesnova FRA Atlas - AI & WebGIS DSS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* --- APPLE HIG INSPIRED THEME --- */
+
+        /* 1. Typography: Use System Fonts (SF Pro) */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            background-color: #000000;
+            color: #f5f5f7;
+            /* Apple off-white */
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* 2. Ambient Background Gradient */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 15% 50%, rgba(29, 78, 216, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(59, 130, 246, 0.1), transparent 25%);
+            background-color: #050507;
+            /* Deep, deep black-blue */
+        }
+
+        /* 3. Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(30, 30, 35, 0.7);
+            /* Translucent dark gray */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-header {
+            background: rgba(10, 10, 12, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* 4. Dashboard Cards: Clean & Flat */
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            /* Super-ellipse feel */
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s ease;
+            cursor: default;
+        }
+
+        .dashboard-card:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* 5. Sidebar: Frosted Glass Overlay */
+        #sidebar {
+            background: rgba(20, 20, 23, 0.85);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            /* Apple "Spring" easing */
+            transform: translateX(-100%);
+        }
+
+        #sidebar.open {
+            transform: translateX(0);
+        }
+
+        /* 6. Navigation Links: iOS Style list items */
+        .sidebar-link {
+            border-radius: 12px;
+            margin-bottom: 4px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .sidebar-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            transform: none;
+            /* No movement, just color shift */
+        }
+
+        .nav-link.active {
+            background-color: #0A84FF;
+            /* Apple System Blue */
+            color: #ffffff;
+            font-weight: 600;
+            border-left: none;
+            /* Removed the hard border */
+            box-shadow: 0 4px 12px rgba(10, 132, 255, 0.3);
+        }
+
+        /* 7. Buttons: Pill shapes, subtle gradients */
+        button {
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            border-radius: 9999px;
+            /* Pill shape */
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        button:active {
+            transform: scale(0.96);
+            opacity: 0.9;
+        }
+
+        /* 8. Inputs: Filled, no borders until focus */
+        input:not(:disabled) {
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid transparent !important;
+            border-radius: 12px !important;
+            color: #f5f5f7 !important;
+            transition: all 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            border-color: #0A84FF !important;
+            /* System Blue */
+            box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.15);
+        }
+
+        input:disabled {
+            background-color: rgba(255, 255, 255, 0.02) !important;
+            border: 1px solid rgba(255, 255, 255, 0.05) !important;
+            color: rgba(255, 255, 255, 0.3) !important;
+            border-radius: 12px !important;
+        }
+
+        /* 9. Content Box: Refined Glass */
+        .content-box {
+            background: rgba(30, 30, 35, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: none;
+            /* Apple prefers subtle depth over heavy drop shadows */
+        }
+
+        /* 10. Charts & Info */
+        .bar-fill {
+            transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .info-section {
+            background: transparent;
+            border-left: none;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.02);
+            box-shadow: none;
+        }
+
+        /* New Hero Classes */
+        .hero-text-gradient {
+            background: linear-gradient(135deg, #FFFFFF 0%, #A5B4FC 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scrollbar aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modal Animation */
+        #modal-overlay {
+            backdrop-filter: blur(10px);
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+    </style>
+</head>
+
+<body class="flex flex-col text-slate-200">
+    <div class="ambient-bg"></div>
+
+    <!-- Firebase boilerplate kept for structure, but auth logic removed -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        let app, db, auth;
+
+        try {
+            if (Object.keys(firebaseConfig).length > 0) {
+                setLogLevel('Debug');
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Optional: Silent anonymous auth if needed for DB reads
+                signInAnonymously(auth).catch(e => console.log("Anon auth:", e));
+            }
+        } catch (e) {
+            console.error("Firebase initialization failed:", e);
+        }
+    </script>
+
+    <div id="toast-container" class="fixed top-6 right-6 z-[100] space-y-3 pointer-events-none"></div>
+
+    <header class="sticky top-0 z-40 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-5">
+                <button id="menu-btn" onclick="toggleSidebar()"
+                    class="p-2 rounded-full text-slate-300 hover:bg-white/10 focus:outline-none transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+                <a href="#" onclick="renderDashboard('Home')"
+                    class="text-2xl font-semibold tracking-tight text-white flex flex-col md:flex-row md:items-center gap-1">
+                    <span class="opacity-90">Tesnova FRA Atlas</span>
+                    <span class="hidden md:inline w-1 h-1 bg-slate-500 rounded-full mx-2"></span>
+                    <span class="text-blue-400 font-medium text-base">DSS Portal</span>
+                </a>
+            </div>
+
+            <!-- Profile / Sign In Section Restored -->
+            <div class="relative">
+                <button id="profile-btn" onclick="toggleProfileMenu()"
+                    class="p-2 rounded-full bg-slate-800/50 text-white hover:bg-slate-700/50 border border-white/10 transition backdrop-blur-md shadow-lg">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.93 0 3.5 1.57 3.5 3.5S13.93 12 12 12 8.5 10.43 8.5 8.5 10.07 5 12 5zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.84 6-3.84s5.97 1.85 6 3.84c-1.29 1.94-3.5 3.22-6 3.22z" />
+                    </svg>
+                </button>
+
+                <div id="profile-menu"
+                    class="absolute right-0 mt-3 w-64 glass-panel rounded-2xl py-2 hidden transition duration-200 ease-out z-50 origin-top-right">
+                    <a href="#" id="auth-link" onclick="handleAuthClick(event)"
+                        class="block px-5 py-3 text-white hover:bg-white/10 transition duration-100 font-medium text-sm">
+                        Sign In
+                    </a>
+                    <div id="user-info-display" class="hidden">
+                        <div class="px-5 py-3 border-b border-white/10">
+                            <span class="block text-sm font-semibold text-white" id="user-role-display"></span>
+                            <span class="block text-xs text-slate-400 truncate mt-1" id="user-email-display"></span>
+                        </div>
+                        <a href="#" onclick="signOutUser(event)"
+                            class="block px-5 py-3 text-red-400 hover:bg-red-500/10 transition duration-100 text-sm font-medium">
+                            Sign Out
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="sidebar-overlay"
+        class="fixed inset-0 z-40 hidden opacity-0 transition-opacity bg-black/50 backdrop-blur-sm"
+        onclick="closeSidebar()">
+    </div>
+
+    <nav id="sidebar" class="fixed top-0 left-0 h-full w-72 z-50 flex flex-col pt-20 shadow-2xl">
+        <div class="px-6 py-4 mb-2">
+            <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest">Dashboard Access</h3>
+        </div>
+        <div class="flex flex-col space-y-1 px-4 flex-1">
+            <a href="#" class="sidebar-link nav-link px-4 py-3 text-slate-300 flex items-center gap-3" data-page="Home">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3"></path>
+                </svg>
+                Home & AI Info
+            </a>
+            <a href="#" class="sidebar-link nav-link px-4 py-3 text-slate-300 flex items-center gap-3"
+                data-page="State">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243m10.606 0L19.5 22h-15l-1.061-1.061M12 8l4 4-4 4-4-4 4-4z">
+                    </path>
+                </svg>
+                State Overview
+            </a>
+            <a href="#" class="sidebar-link nav-link px-4 py-3 text-slate-300 flex items-center gap-3"
+                data-page="District">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5v-4m0 0h-4m4 0l-5-5">
+                    </path>
+                </svg>
+                District Dashboard
+            </a>
+            <a href="#" class="sidebar-link nav-link px-4 py-3 text-slate-300 flex items-center gap-3"
+                data-page="Taluka">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                    </path>
+                </svg>
+                Taluka Dashboard
+            </a>
+            <a href="#" class="sidebar-link nav-link px-4 py-3 text-slate-300 flex items-center gap-3"
+                data-page="Village">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18s-3.332.477-4.5 1.253">
+                    </path>
+                </svg>
+                Village Dashboard
+            </a>
+            <a href="#" class="sidebar-link nav-link px-4 py-3 text-slate-300 flex items-center gap-3" data-page="Map">
+                <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7">
+                    </path>
+                </svg>
+                WebGIS Map
+            </a>
+        </div>
+    </nav>
+
+
+    <main class="flex-1 max-w-7xl mx-auto p-4 sm:p-8 w-full">
+        <div id="dashboard-content" class="min-h-[60vh]">
+            <!-- Content Injected Here -->
+        </div>
+    </main>
+
+    <!-- Sign-In Modal (Restored) -->
+    <div id="modal-overlay"
+        class="fixed inset-0 z-50 flex items-center justify-center hidden transition-all duration-500">
+        <div class="glass-panel w-full max-w-md p-10 m-4 rounded-3xl transform transition-all shadow-2xl relative">
+            <div
+                class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-t-3xl opacity-50">
+            </div>
+
+            <h2 class="text-3xl font-bold text-white mb-2 text-center tracking-tight">Admin Login</h2>
+            <p class="text-sm text-slate-400 mb-8 text-center font-light">Enter your structured administrative
+                credentials to access operational tools.</p>
+
+            <div class="space-y-4 mb-8">
+                <div>
+                    <input type="email" id="email-input" placeholder="e.g., admin.RJ.JAI@claims.gov"
+                        class="w-full px-5 py-4 text-base shadow-inner" required>
+                </div>
+                <div>
+                    <input type="password" id="password-input" placeholder="Password"
+                        class="w-full px-5 py-4 text-base shadow-inner" required>
+                </div>
+            </div>
+
+            <button onclick="simulateSignIn()"
+                class="w-full bg-[#0A84FF] hover:bg-[#0071e3] text-white py-4 rounded-full font-semibold shadow-lg shadow-blue-500/20 text-base">
+                Log In Securely
+            </button>
+            <button onclick="closeLoginModal()"
+                class="w-full mt-4 text-slate-500 py-2 hover:text-white transition text-sm">
+                Cancel
+            </button>
+
+            <div class="mt-6 text-xs text-slate-500 text-center border-t border-white/5 pt-4">
+                <p class="mb-1">Sample: <span class="font-mono text-blue-400">admin.RJ.JAI@claims.gov</span></p>
+                <p>Pass: <span class="font-mono text-green-400">secure123</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- State Variables ---
+        let isLoggedIn = false;
+        let userRole = null;
+        let userEmail = null;
+        let userLocation = {};
+
+        // --- Data & Mock Users (Restored) ---
+        const DEFAULT_LOCATION = {
+            State: 'Rajasthan',
+            District: 'Udaipur',
+            Taluka: 'Girwa',
+            Village: 'Sajjangarh'
+        };
+
+        const MOCK_USERS = {
+            // State Level
+            'admin.rj@claims.gov': { password: 'secure123' },
+            // District Level
+            'admin.rj.jai@claims.gov': { password: 'secure123' }, // Added simplified test user
+            'admin.jai.jai@claims.gov': { password: 'secure123' },
+            'admin.rj.jod@claims.gov': { password: 'secure123' },
+            'admin.jai.mp@claims.gov': { password: 'secure123' },
+            // Taluka Level
+            'admin.rj.jai.amr@claims.gov': { password: 'secure123' },
+            'admin.rj.jai.man@claims.gov': { password: 'secure123' },
+            'admin.jai.mp.man@claims.gov': { password: 'secure123' },
+            // Village/GP Level
+            'admin.rj.jai.amr.knt@claims.gov': { password: 'secure123' },
+            'admin.rj.jai.amr.amb@claims.gov': { password: 'secure123' },
+            'admin.jai.mp.man.knt@claims.gov': { password: 'secure123' }
+        };
+
+        const LOCATION_MAP = {
+            'RJ': 'Rajasthan', 'MH': 'Maharashtra', 'MP': 'Madhya Pradesh',
+            'JAI': 'Bhopal', 'JOD': 'Jodhpur', 'UDY': 'Udaipur', 'AJM': 'Ajmer',
+            'AMR': 'Amer', 'MAN': 'Huzur', 'PHI': 'Phalodi', 'BAD': 'Badnagar',
+            'KNT': 'Kolar', 'AMB': 'Amber', 'RAJ': 'Rajapura', 'BHAT': 'Bhatpachlana',
+        };
+
+        const MOCK_METRICS = {
+            'District': { claims: 15420, community: 12100, rejected: 850, color: 'green', actions: ['upload', 'change', 'search'], hierarchy: ['State', 'District'] },
+            'Taluka': { claims: 4200, community: 3800, rejected: 120, color: 'indigo', actions: ['change', 'search'], hierarchy: ['State', 'District', 'Taluka'] },
+            'Village': { claims: 350, community: 290, rejected: 15, color: 'red', actions: ['upload', 'change', 'search'], hierarchy: ['State', 'District', 'Taluka', 'Village'] }
+        };
+
+        // --- DOM References ---
+        const dashboardContent = document.getElementById('dashboard-content');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const sidebar = document.getElementById('sidebar');
+        const modalOverlay = document.getElementById('modal-overlay');
+        const profileMenu = document.getElementById('profile-menu');
+        const authLink = document.getElementById('auth-link');
+        const userInfoDisplay = document.getElementById('user-info-display');
+        const userEmailDisplay = document.getElementById('user-email-display');
+        const userRoleDisplay = document.getElementById('user-role-display');
+        const emailInput = document.getElementById('email-input');
+        const passwordInput = document.getElementById('password-input');
+
+        // --- Auth Logic ---
+
+        function toggleProfileMenu() {
+            profileMenu.classList.toggle('hidden');
+        }
+
+        function handleAuthClick(event) {
+            event.preventDefault();
+            toggleProfileMenu();
+            if (!isLoggedIn) {
+                openLoginModal();
+            }
+        }
+
+        function openLoginModal() {
+            modalOverlay.classList.remove('hidden');
+            setTimeout(() => emailInput.focus(), 100);
+        }
+
+        function closeLoginModal() {
+            modalOverlay.classList.add('hidden');
+            passwordInput.value = '';
+        }
+
+        function parseEmailForRole(email) {
+            const localPart = email.split('@')[0];
+            const parts = localPart.startsWith('admin.') ? localPart.split('.').slice(1).map(p => p.toUpperCase()) : [];
+            let role = null;
+            let location = {};
+
+            if (parts.length >= 4) { role = 'Village'; location.Village = LOCATION_MAP[parts[3]] || parts[3]; }
+            if (parts.length >= 3) { if (!role) role = 'Taluka'; location.Taluka = LOCATION_MAP[parts[2]] || parts[2]; }
+            if (parts.length >= 2) { if (!role) role = 'District'; location.District = LOCATION_MAP[parts[1]] || parts[1]; }
+            if (parts.length >= 1) { if (!role) role = 'State'; location.State = LOCATION_MAP[parts[0]] || parts[0]; }
+
+            return { role, location };
+        }
+
+        function simulateSignIn() {
+            const email = emailInput.value.trim().toLowerCase();
+            const password = passwordInput.value.trim();
+
+            if (!MOCK_USERS[email] || MOCK_USERS[email].password !== password) {
+                showToast("Invalid credentials. Try the samples.", 'error');
+                return;
+            }
+
+            const { role, location } = parseEmailForRole(email);
+
+            if (role) {
+                isLoggedIn = true;
+                userRole = role;
+                userEmail = email;
+                userLocation = location;
+                closeLoginModal();
+                updateAuthStateUI();
+                updateSidebarVisibility(); // Update sidebar on login
+                renderDashboard(userRole); // Redirect to their dashboard
+                showToast(`Signed in as ${role} Admin`, 'success');
+            } else {
+                showToast("Invalid role structure.", 'error');
+            }
+        }
+
+        function signOutUser(event) {
+            event.preventDefault();
+            toggleProfileMenu();
+            isLoggedIn = false;
+            userRole = null;
+            userEmail = null;
+            userLocation = {};
+            updateAuthStateUI();
+            updateSidebarVisibility(); // Hide dashboards on logout
+            renderDashboard('Home');
+            showToast("Signed out", 'info');
+        }
+
+        function updateAuthStateUI() {
+            if (isLoggedIn) {
+                authLink.classList.add('hidden');
+                userInfoDisplay.classList.remove('hidden');
+                userEmailDisplay.textContent = userEmail;
+                userRoleDisplay.textContent = userRole + ' Admin';
+            } else {
+                authLink.classList.remove('hidden');
+                authLink.textContent = "Sign In";
+                userInfoDisplay.classList.add('hidden');
+            }
+        }
+
+        // --- Sidebar Visibility Logic (Modified) ---
+        function updateSidebarVisibility() {
+            const sidebarLinks = document.querySelectorAll('.sidebar-link[data-page]');
+            sidebarLinks.forEach(link => {
+                const page = link.getAttribute('data-page');
+
+                // 1. Home is always visible
+                if (page === 'Home') {
+                    link.style.display = 'flex';
+                    return;
+                }
+
+                // 2. If not logged in, SHOW ALL links to allow user to click and trigger login
+                if (!isLoggedIn) {
+                    link.style.display = 'flex';
+                    return;
+                }
+
+                // 3. If logged in, show Map + Role Specific Dashboard
+                if (page === 'Map' || page === userRole) {
+                    link.style.display = 'flex';
+                } else {
+                    link.style.display = 'none';
+                }
+            });
+        }
+
+        // --- Utility Functions ---
+
+        function handleActionClick(action, role) {
+            console.log(`Action: ${action}, Role: ${role}`);
+            switch (action) {
+                case 'upload':
+                    // Mock routing based on role
+                    if (role === 'Village') window.location.href = '/forms/abc';
+                    else if (role === 'District') window.location.href = '/forms/annexure-2-3';
+                    else if (role === 'State') window.location.href = '/forms/annexure-5';
+                    else showToast(`Opening ${role} Upload Form...`, 'info');
+                    break;
+                case 'change':
+                    if (role === 'District') window.location.href = '/district';
+                    else if (role === 'Taluka') window.location.href = '/tehsil';
+                    else showToast(`Opening ${role} Edit Console...`, 'info');
+                    break;
+                case 'search':
+                    if (role === 'District') window.location.href = '/district/search';
+                    else if (role === 'Taluka') window.location.href = '/tehsil/search';
+                    else showToast(`Opening ${role} Search Engine...`, 'info');
+                    break;
+                default:
+                    showToast(`Action ${action} triggered`, 'info');
+            }
+        }
+
+        async function openMap() {
+            try {
+                showToast("Initializing WebGIS Engine...", 'info');
+                setTimeout(() => { window.location.href = '/map'; }, 1000);
+            } catch (error) {
+                showToast("Map generation failed", 'error');
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            let color = '';
+            if (type === 'success') { color = 'bg-green-500/20 border-green-500/30 text-green-200'; }
+            else if (type === 'error') { color = 'bg-red-500/20 border-red-500/30 text-red-200'; }
+            else { color = 'bg-blue-500/20 border-blue-500/30 text-blue-200'; }
+
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-2xl backdrop-blur-md border shadow-2xl transition-all duration-500 opacity-0 transform translate-y-4 ${color}`;
+            toast.style.minWidth = "250px";
+            toast.innerHTML = `<span class="font-medium">${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.remove('opacity-0', 'translate-y-4'); toast.classList.add('opacity-100', 'translate-y-0'); }, 10);
+            setTimeout(() => { toast.classList.remove('opacity-100', 'translate-y-0'); toast.classList.add('opacity-0', 'translate-y-4'); setTimeout(() => toast.remove(), 500); }, 3500);
+        }
+
+        const formatNumber = (num) => new Intl.NumberFormat('en-IN').format(num);
+
+        // --- Sidebar Logic ---
+
+        function toggleSidebar() {
+            if (sidebar.classList.contains('open')) closeSidebar(); else openSidebar();
+        }
+        function openSidebar() {
+            sidebar.classList.add('open');
+            sidebarOverlay.classList.remove('hidden');
+            setTimeout(() => sidebarOverlay.classList.remove('opacity-0'), 10);
+        }
+        function closeSidebar() {
+            sidebarOverlay.classList.add('opacity-0');
+            sidebar.classList.remove('open');
+            setTimeout(() => sidebarOverlay.classList.add('hidden'), 350);
+        }
+
+        // --- Renderers ---
+
+        function renderHomePage() {
+            return `
+                <div class="fade-in max-w-5xl mx-auto">
+                    <!-- Hero Section -->
+                    <div class="text-center mb-16 pt-8">
+                        <span class="inline-block py-1 px-3 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-widest mb-4">
+                            Misinformation Track • AI Powered
+                        </span>
+                        <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight hero-text-gradient">
+                            Tesnova FRA Atlas
+                        </h1>
+                        <p class="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto font-light leading-relaxed">
+                            Revolutionizing tribal rights with <span class="text-white font-medium">AI-driven digitization</span> and <span class="text-white font-medium">WebGIS intelligence</span>. We detect misinformation, predict coordinates, and verify claims with precision.
+                        </p>
+                    </div>
+
+                    <!-- Feature Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                        <!-- Card 1 -->
+                        <div class="dashboard-card p-8 hover:bg-white/5 transition duration-300">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 flex items-center justify-center mb-6 text-indigo-400">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">AI OCR & NLP</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Automatically extracts data from handwritten legacy documents. Our NLP models structure unstructured text into verifiable digital records.
+                            </p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="dashboard-card p-8 hover:bg-white/5 transition duration-300">
+                            <div class="w-12 h-12 rounded-2xl bg-red-500/20 flex items-center justify-center mb-6 text-red-400">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">Misinformation Shield</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Detects duplicate claims, fake polygons, and mismatching boundaries using advanced spatial analysis and historical data cross-referencing.
+                            </p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="dashboard-card p-8 hover:bg-white/5 transition duration-300">
+                            <div class="w-12 h-12 rounded-2xl bg-green-500/20 flex items-center justify-center mb-6 text-green-400">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2">WebGIS Intelligence</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Visualizes FRA boundaries on satellite imagery. Algorithms predict missing coordinates to complete the spatial dataset for remote villages.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Info Section -->
+                    <div class="glass-panel p-10 rounded-3xl border border-white/5">
+                        <div class="flex flex-col md:flex-row gap-8">
+                            <div class="flex-1">
+                                <h2 class="text-2xl font-bold text-white mb-4">Understanding FRA 2006</h2>
+                                <p class="text-slate-400 mb-4 text-sm leading-relaxed">
+                                    The Forest Rights Act (FRA), 2006, recognizes the rights of the forest dwelling tribal communities and other traditional forest dwellers to forest resources.
+                                </p>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start text-sm text-slate-300">
+                                        <span class="mr-2 text-blue-500">●</span> Verification Chain: Gram Sabha (GP) → SDLC → DLC.
+                                    </li>
+                                    <li class="flex items-start text-sm text-slate-300">
+                                        <span class="mr-2 text-blue-500">●</span> WebGIS plays a crucial role in verifying physical possession.
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="w-px bg-white/10 hidden md:block"></div>
+                            <div class="flex-1">
+                                <h2 class="text-2xl font-bold text-white mb-4">Combating Misinformation</h2>
+                                <p class="text-slate-400 mb-4 text-sm leading-relaxed">
+                                    Manual processes are prone to errors and deliberate fraud. Our AI system flags inconsistencies instantly.
+                                </p>
+                                <ul class="space-y-3">
+                                    <li class="flex items-start text-sm text-slate-300">
+                                        <span class="mr-2 text-red-500">●</span> <strong>Polygon Mismatch:</strong> When claimed area > visual evidence.
+                                    </li>
+                                    <li class="flex items-start text-sm text-slate-300">
+                                        <span class="mr-2 text-red-500">●</span> <strong>OCR Errors:</strong> Correcting '10 acres' misread as '100 acres'.
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMapPage() {
+            return `
+                <div class="fade-in">
+                    <h1 class="text-4xl font-bold text-white mb-2 tracking-tight">Interactive Map View</h1>
+                    <p class="text-lg text-slate-400 mb-8 font-light">Geographic visualization of FRA claims across India</p>
+                    
+                    <div class="content-box p-8">
+                        <h2 class="text-2xl font-semibold text-white mb-6">Map Controls</h2>
+                        <div class="flex flex-wrap gap-4 mb-8">
+                            <button onclick="openMap()" class="flex items-center bg-green-600/90 text-white px-8 py-4 rounded-full font-medium hover:bg-green-500 transition duration-200 shadow-[0_0_20px_rgba(34,197,94,0.3)]">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+                                Generate & View Map
+                            </button>
+                            <a href="#" class="flex items-center bg-blue-600/90 text-white px-8 py-4 rounded-full font-medium hover:bg-blue-500 transition duration-200 shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                View Existing Map
+                            </a>
+                        </div>
+                        <p class="text-slate-400 text-sm">Click "Generate & View Map" to create a fresh satellite map with current claim data, or "View Existing Map" to see the last generated map.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStateInfoPage() {
+            const content = [
+                {
+                    title: "AI Detection & Misinformation Control",
+                    icon: `<svg class="w-6 h-6 mr-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>`,
+                    body: `<p class="text-slate-300 leading-relaxed">Our AI algorithms actively scan uploaded claims for discrepancies. Currently, the system has flagged potential misinformation in 12% of legacy claims.</p>
+                            <ul class="mt-4 text-sm text-slate-400 space-y-2 bg-black/20 p-4 rounded-xl">
+                                <li class="flex items-start"><span class="mr-2 text-blue-500">•</span> <span><strong class="text-slate-200">Duplicate Claims:</strong> 450+ cases identified using fuzzy logic matching on claimer names and coordinates.</span></li>
+                                <li class="flex items-start"><span class="mr-2 text-blue-500">•</span> <span><strong class="text-slate-200">Fake Polygons:</strong> GIS analysis revealed 200+ claims where plotted land area exceeded satellite-verified arable land.</span></li>
+                            </ul>`
+                },
+                {
+                    title: "Digitization Status: Rajasthan State",
+                    icon: `<svg class="w-6 h-6 mr-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zM12 19V6a2 2 0 00-2-2H8a2 2 0 00-2 2v13M17 19V8a2 2 0 00-2-2h-2a2 2 0 00-2 2v11a2 2 0 002 2h2a2 2 0 002-2zM19 13H5"></path></svg>`,
+                    body: `<p class="text-slate-300 leading-relaxed">As of Q3 2025, 95% of districts in the state have fully digitized their records. The overall claim resolution rate stands at <strong class="text-white">88%</strong>.</p>
+                             <ul class="mt-4 text-sm text-slate-400 space-y-2 bg-black/20 p-4 rounded-xl">
+                                <li class="flex items-start"><span class="mr-2 text-green-500">•</span> <span><strong class="text-slate-200">AI Verified:</strong> 95% of District Offices fully compliant.</span></li>
+                                <li class="flex items-start"><span class="mr-2 text-green-500">•</span> <span><strong class="text-slate-200">Pending Appeals:</strong> 1,200 total cases currently under review by the High Court Liaison.</span></li>
+                            </ul>`
+                },
+                {
+                    title: "Governance & Transparency",
+                    icon: `<svg class="w-6 h-6 mr-3 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>`,
+                    body: `<p class="text-slate-300 leading-relaxed">Ensuring fair practice through transparency. All rejections must be accompanied by a specific reason code (e.g., 'Coordinates Outside District Boundary').</p>
+                             <ul class="mt-4 text-sm text-slate-400 space-y-2 bg-black/20 p-4 rounded-xl">
+                                <li class="flex items-start"><span class="mr-2 text-red-500">•</span> <span><strong class="text-slate-200">Audit Logs:</strong> Real-time logging of all successful and failed data modification attempts.</span></li>
+                            </ul>`
+                }
+            ];
+
+            return `
+                <div class="fade-in">
+                    <h1 class="text-4xl font-bold text-white mb-2 tracking-tight">State Level Policy & AI Report</h1>
+                    <p class="text-lg text-slate-400 mb-8 font-light">Official compliance status and AI detection metrics for <span class="font-semibold text-white">Rajasthan</span>.</p>
+                    
+                    ${renderActionBar('State')}
+                    
+                    <div class="space-y-6">
+                        ${content.map(section => `
+                            <div class="info-section p-8">
+                                <div class="flex items-center mb-5">
+                                    <div class="p-2 bg-white/5 rounded-lg mr-4">${section.icon}</div>
+                                    <h2 class="text-2xl font-semibold text-white tracking-tight">${section.title}</h2>
+                                </div>
+                                ${section.body}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMetricView(role) {
+            const data = MOCK_METRICS[role];
+            if (!data) return `<p class="text-red-400">Error: No data available for ${role} level.</p>`;
+
+            // Use User Location if logged in, otherwise default
+            const currentLocation = isLoggedIn && userLocation && Object.keys(userLocation).length > 0 ? userLocation : DEFAULT_LOCATION;
+
+            const locationParts = Object.keys(currentLocation)
+                .slice(0, data.hierarchy.length)
+                .map(key => currentLocation[key]);
+
+            const locationString = locationParts.join(' / ');
+            const metricCards = [
+                createMetricCard('Total Claims Filed', data.claims, 'blue'),
+                createMetricCard('Approved Claim', data.community, 'green'),
+                createMetricCard('Rejected Claims', data.rejected, 'red')
+            ].join('');
+
+            return `
+                <div class="fade-in">
+                    <h1 class="text-4xl font-bold text-white mb-2 tracking-tight">${role} Level Dashboard</h1>
+                    <p class="text-lg text-slate-400 mb-8 font-light">Monitoring real-time activity for: <span class="font-medium text-white">${locationString}</span></p>
+
+                    <!-- Action Bar & Filters -->
+                    ${renderActionBar(role)}
+
+                    <!-- Key Metrics Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                        ${metricCards}
+                    </div>
+                    
+                    <!-- Visualization Area -->
+                    <div class="content-box p-8">
+                        <h2 class="text-2xl font-bold text-white mb-8">Operational Status Breakdown</h2>
+                        ${createBarChart(data, data.color)}
+                        <p class="text-xs text-slate-500 mt-8 text-right font-mono">Data last updated: ${new Date().toLocaleTimeString()}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderActionBar(role) {
+            if (role === 'State') {
+                return `<div class="flex flex-wrap gap-4 mb-8 p-6 content-box">
+                             <div class="flex items-center gap-3">
+                                <span class="p-2 bg-blue-500/10 rounded-full text-blue-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </span>
+                                <h3 class="text-lg font-medium text-white">Information Page: Operational controls read-only.</h3>
+                             </div>
+                        </div>`;
+            }
+
+            const data = MOCK_METRICS[role];
+            const icons = {
+                'upload': `<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg> Upload Data`,
+                'change': `<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg> Edit Status`,
+                'search': `<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg> Search Claims`
+            };
+
+            const actionButtons = data.actions.map(action => `
+                <button class="flex items-center bg-[#0A84FF] text-white px-6 py-3 hover:bg-[#0077ED] transition duration-200 shadow-lg shadow-blue-500/20" 
+                        onclick="handleActionClick('${action}', '${role}')">
+                    ${icons[action]}
+                </button>
+            `).join('');
+
+            // Use user location if logged in
+            const currentLocation = isLoggedIn && userLocation && Object.keys(userLocation).length > 0 ? userLocation : DEFAULT_LOCATION;
+
+            const filterInputs = data.hierarchy.map(level => `
+                <input type="text" value="${currentLocation[level] || ''}" disabled
+                        placeholder="${level} Filter" 
+                        class="px-5 py-3 font-medium flex-1 min-w-[140px] cursor-default opacity-80"
+                />
+            `).join('');
+
+            return `<div class="flex flex-wrap gap-4 mb-8 p-6 content-box items-center">
+                        <div class="flex flex-wrap gap-3">${actionButtons}</div>
+                        <div class="w-px h-10 bg-white/10 hidden md:block mx-2"></div>
+                        <div class="flex flex-wrap gap-4 flex-1">${filterInputs}</div>
+                    </div>`;
+        }
+
+        function renderDashboard(page, event) {
+            if (event) event.preventDefault();
+            closeSidebar();
+
+            // 1. Guard Clause: Authentication required for non-Home pages
+            if (page !== 'Home' && !isLoggedIn) {
+                showToast("Please sign in to access the dashboard.", "error");
+                openLoginModal();
+                return;
+            }
+
+            // 2. Guard Clause: Role-based Authorization
+            // Allow 'Home' and 'Map' for all logged in users.
+            // Restrict specific dashboards to matching roles.
+            if (isLoggedIn && page !== 'Home' && page !== 'Map' && page !== userRole) {
+                showToast(`Access Denied: You can only access the ${userRole} Dashboard.`, "error");
+                return;
+            }
+
+            let contentHTML = '';
+
+            if (page === 'Home') {
+                contentHTML = renderHomePage();
+            } else if (page === 'State') {
+                contentHTML = renderStateInfoPage();
+            } else if (page === 'Map') {
+                contentHTML = renderMapPage();
+            } else {
+                contentHTML = renderMetricView(page);
+            }
+
+            dashboardContent.innerHTML = contentHTML;
+            updateSidebarActiveState(page);
+
+            if (page !== 'Home' && page !== 'State' && page !== 'Map') {
+                animateBarCharts();
+            }
+        }
+
+        function updateSidebarActiveState(activePage) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === activePage) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        function animateBarCharts() {
+            setTimeout(() => {
+                document.querySelectorAll('.bar-fill').forEach(bar => {
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width;
+                });
+            }, 100);
+        }
+
+        function createMetricCard(title, value, color) {
+            let titleColor = 'text-slate-400';
+            let valueColor = color === 'red' ? 'text-red-400' : (color === 'green' ? 'text-green-400' : 'text-blue-400');
+            let gradientClass = color === 'red' ? 'from-red-500/10' : (color === 'green' ? 'from-green-500/10' : 'from-blue-500/10');
+
+            return `
+                <div class="dashboard-card p-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${gradientClass} to-transparent rounded-full blur-2xl -mr-10 -mt-10"></div>
+                    <p class="text-sm font-medium ${titleColor} uppercase tracking-wider mb-2 relative z-10">${title}</p>
+                    <p class="text-6xl font-light tracking-tight text-white relative z-10">${formatNumber(value)}</p>
+                    <div class="flex items-center mt-4 border-t border-white/5 pt-4 relative z-10">
+                         <span class="w-2 h-2 rounded-full ${valueColor.replace('text', 'bg')} mr-2"></span>
+                         <p class="text-xs text-slate-500">Data for ${isLoggedIn && userRole ? userRole : 'Public'} View</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function createBarChart(data, color) {
+            const maxValue = Math.max(data.claims, data.community, data.rejected);
+            const getPercentage = (value) => `${(value / maxValue) * 100}%`;
+
+            const renderBar = (label, value, barColor) => {
+                const percentage = getPercentage(value);
+                const bgClass = barColor === 'blue' ? 'bg-[#0A84FF]' : (barColor === 'green' ? 'bg-[#30D158]' : 'bg-[#FF453A]');
+
+                return `
+                    <div class="flex flex-col mb-6">
+                        <div class="flex justify-between text-base font-medium text-slate-300 mb-3">
+                            <span>${label}</span>
+                            <span class="font-bold text-white">${formatNumber(value)}</span>
+                        </div>
+                        <div class="w-full bg-white/5 rounded-full h-3">
+                            <div class="bar-fill ${bgClass} h-3 rounded-full shadow-[0_0_15px_rgba(0,0,0,0.5)]" 
+                                 data-width="${percentage}" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                ${renderBar('Total Claims', data.claims, 'blue')}
+                ${renderBar('Approved Claims', data.community, 'green')}
+                ${renderBar('Rejected Claims', data.rejected, 'red')}
+            `;
+        }
+
+        // --- Initialization ---
+        function initializeDashboard() {
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const page = link.getAttribute('data-page');
+                    renderDashboard(page, e);
+                });
+            });
+
+            // Initial render - Go straight to Home, no login check
+            updateSidebarVisibility(); // Ensure correct initial state
+            renderDashboard('Home');
+        }
+
+        window.onload = initializeDashboard;
+    </script>
+</body>
+
+</html>

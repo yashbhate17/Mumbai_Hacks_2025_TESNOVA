@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_f6eb6012bd1e7e3582fe6d23bc3aa490 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                top: 10px; left: 60px; width: 350px;
+                background-color: rgba(255, 255, 255, 0.95); z-index:9999; font-size:14px;
+                border:2px solid #FF5733; border-radius: 5px; padding: 12px;
+                box-shadow: 3px 3px 8px rgba(0,0,0,0.4);">
+        <h3 style="margin: 0; color: #FF5733;">🗺️ India FRA Claims - Satellite View</h3>
+        <p style="margin: 5px 0; font-size: 12px; color: #555;">
+            Tehsil-level village boundaries with Forest Rights Act claims
+        </p>
+    </div>
+    
+    
+            <div class="folium-map" id="map_f6eb6012bd1e7e3582fe6d23bc3aa490" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_f6eb6012bd1e7e3582fe6d23bc3aa490 = L.map(
+                "map_f6eb6012bd1e7e3582fe6d23bc3aa490",
+                {
+                    center: [22.0, 79.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_f6eb6012bd1e7e3582fe6d23bc3aa490);
+
+            
+
+        
+    
+            var tile_layer_0162983d1136fb263f0ee0a0870bd02c = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u00a9 Esri, Maxar, Earthstar Geographics",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_0162983d1136fb263f0ee0a0870bd02c.addTo(map_f6eb6012bd1e7e3582fe6d23bc3aa490);
+        
+    
+            var tile_layer_f5f24d99bfe7aa2d47c810061b6cd18e = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f5f24d99bfe7aa2d47c810061b6cd18e.addTo(map_f6eb6012bd1e7e3582fe6d23bc3aa490);
+        
+    
+            var tile_layer_533dbc5e07b1bc88db8ba676f48031b5 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_533dbc5e07b1bc88db8ba676f48031b5.addTo(map_f6eb6012bd1e7e3582fe6d23bc3aa490);
+        
+    
+            var polygon_46663a467349ba3de7d32cd8456d360d = L.polygon(
+                [[23.2035508, 77.46587226751491], [23.235402456810203, 77.45151775611146], [23.248595845045045, 77.4168629], [23.235402456810203, 77.38220804388854], [23.2035508, 77.36785353248509], [23.171699143189795, 77.38220804388854], [23.158505754954952, 77.4168629], [23.171699143189795, 77.45151775611146], [23.2035508, 77.46587226751491]],
+                {"bubblingMouseEvents": true, "color": "#00FF00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00FF00", "fillOpacity": 0.4, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_f6eb6012bd1e7e3582fe6d23bc3aa490);
+        
+    
+        var popup_077693ce87331cbea3bd87d471799903 = L.popup({
+  "maxWidth": 370,
+});
+
+        
+            
+                var html_d83f4613fced3e630c82185fefd69b46 = $(`<div id="html_d83f4613fced3e630c82185fefd69b46" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 350px;">             <h4 style="color: #2c3e50; margin-bottom: 10px;">                 CFR - 1             </h4>             <table style="width: 100%; font-size: 12px;">                 <tr><td><b>Claimer:</b></td><td>Scheduled Tribe</td></tr>                 <tr><td><b>Community:</b></td><td>Scheduled Tribe</td></tr>                 <tr><td><b>Occupation:</b></td><td style="color: #2980b9; font-weight: bold;">Forest gatherer</td></tr>                 <tr><td><b>Khasra/Comp:</b></td><td>This title is heritable, but not alienable or transferable under sub-section (4) of Section 4 of the Act.</td></tr>                 <tr><td><b>GP:</b></td><td>Kolar</td></tr>                 <tr><td><b>Tehsil:</b></td><td>Huzur</td></tr>                 <tr><td><b>District:</b></td><td>Bhopal</td></tr>                 <tr><td><b>State:</b></td><td>Madhya Pradesh</td></tr>                 <tr><td><b>Area:</b></td><td>10.0 ha</td></tr>                 <tr><td><b>Evidence:</b></td><td>Forest land under occupation — holder Yash Bhate, dependent Darshan, Gram Panchayat Kolpa, Tehsil Kalyan, District Thane.</td></tr>                 <tr><td><b>Status:</b></td><td style="color: #00FF00; font-weight: bold;">APPROVED</td></tr>             </table>             <hr style="margin: 10px 0;">             <div style="font-size: 11px;">                 <b>📋 Recommended Schemes:</b>                 <br>• PM Shram Yogi Mandhan<br>• National Social Assistance Programme<br>• Madhu Babu Pension Yojana             </div>         </div>         </div>`)[0];
+                popup_077693ce87331cbea3bd87d471799903.setContent(html_d83f4613fced3e630c82185fefd69b46);
+            
+        
+
+        polygon_46663a467349ba3de7d32cd8456d360d.bindPopup(popup_077693ce87331cbea3bd87d471799903)
+        ;
+
+        
+    
+    
+            polygon_46663a467349ba3de7d32cd8456d360d.bindTooltip(
+                `<div>
+                     Scheduled Tribe | Scheduled Tribe | Occupation: Forest gatherer | Khasra: This title is heritable, but not alienable or transferable under sub-section (4) of Section 4 of the Act. | Kolar, Huzur, Bhopal, Madhya Pradesh
+                 </div>`,
+                {
+  "sticky": false,
+}
+            );
+        
+    
+            var circle_marker_10b487a161b0fcc1c542d7fa42e21e06 = L.circleMarker(
+                [23.2035508, 77.4168629],
+                {"bubblingMouseEvents": true, "color": "#00FF00", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#00FF00", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 2}
+            ).addTo(map_f6eb6012bd1e7e3582fe6d23bc3aa490);
+        
+    
+        var popup_2b4c16b9fab96c41d4b4bc4a31ea9098 = L.popup({
+  "maxWidth": 370,
+});
+
+        
+            
+                var html_4c439eea463431139172bfd98b60ed8f = $(`<div id="html_4c439eea463431139172bfd98b60ed8f" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 350px;">             <h4 style="color: #2c3e50; margin-bottom: 10px;">                 CFR - 1             </h4>             <table style="width: 100%; font-size: 12px;">                 <tr><td><b>Claimer:</b></td><td>Scheduled Tribe</td></tr>                 <tr><td><b>Community:</b></td><td>Scheduled Tribe</td></tr>                 <tr><td><b>Occupation:</b></td><td style="color: #2980b9; font-weight: bold;">Forest gatherer</td></tr>                 <tr><td><b>Khasra/Comp:</b></td><td>This title is heritable, but not alienable or transferable under sub-section (4) of Section 4 of the Act.</td></tr>                 <tr><td><b>GP:</b></td><td>Kolar</td></tr>                 <tr><td><b>Tehsil:</b></td><td>Huzur</td></tr>                 <tr><td><b>District:</b></td><td>Bhopal</td></tr>                 <tr><td><b>State:</b></td><td>Madhya Pradesh</td></tr>                 <tr><td><b>Area:</b></td><td>10.0 ha</td></tr>                 <tr><td><b>Evidence:</b></td><td>Forest land under occupation — holder Yash Bhate, dependent Darshan, Gram Panchayat Kolpa, Tehsil Kalyan, District Thane.</td></tr>                 <tr><td><b>Status:</b></td><td style="color: #00FF00; font-weight: bold;">APPROVED</td></tr>             </table>             <hr style="margin: 10px 0;">             <div style="font-size: 11px;">                 <b>📋 Recommended Schemes:</b>                 <br>• PM Shram Yogi Mandhan<br>• National Social Assistance Programme<br>• Madhu Babu Pension Yojana             </div>         </div>         </div>`)[0];
+                popup_2b4c16b9fab96c41d4b4bc4a31ea9098.setContent(html_4c439eea463431139172bfd98b60ed8f);
+            
+        
+
+        circle_marker_10b487a161b0fcc1c542d7fa42e21e06.bindPopup(popup_2b4c16b9fab96c41d4b4bc4a31ea9098)
+        ;
+
+        
+    
+    
+            circle_marker_10b487a161b0fcc1c542d7fa42e21e06.bindTooltip(
+                `<div>
+                     Scheduled Tribe | Scheduled Tribe | Occupation: Forest gatherer | Khasra: This title is heritable, but not alienable or transferable under sub-section (4) of Section 4 of the Act. | Kolar, Huzur, Bhopal, Madhya Pradesh
+                 </div>`,
+                {
+  "sticky": false,
+}
+            );
+        
+    
+            map_f6eb6012bd1e7e3582fe6d23bc3aa490.fitBounds(
+                [[23.158505754954952, 77.36785353248509], [23.248595845045045, 77.46587226751491]],
+                {}
+            );
+        
+    
+            var layer_control_317654d317214a177a40a37eaac24896_layers = {
+                base_layers : {
+                    "Satellite View" : tile_layer_0162983d1136fb263f0ee0a0870bd02c,
+                    "Street Map" : tile_layer_f5f24d99bfe7aa2d47c810061b6cd18e,
+                    "Light Map" : tile_layer_533dbc5e07b1bc88db8ba676f48031b5,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_317654d317214a177a40a37eaac24896 = L.control.layers(
+                layer_control_317654d317214a177a40a37eaac24896_layers.base_layers,
+                layer_control_317654d317214a177a40a37eaac24896_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_f6eb6012bd1e7e3582fe6d23bc3aa490);
+
+        
+</script>
+</html>

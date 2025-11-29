@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annexure-5 Uploader</title>
+  <link rel="stylesheet" href="/static/upload_3.css" />
+</head>
+
+<body>
+  <header>
+    <h1>Annexure-5 Upload</h1>
+    <a id="Dashboard_button" href="/"
+      style="display: inline-block; padding: 10px 20px; background-color: #3b82f6; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">Back
+      to Main Dashboard</a>
+  </header>
+  <main>
+    <section class="card" id="upload-section">
+      <h2>Upload Annexure V (Quarterly Report)</h2>
+      <p class="info-text">Upload a single PDF of Annexure V. The system will parse and store the data.</p>
+      <input type="file" id="fileInput" accept="application/pdf" />
+      <button id="uploadBtn" class="btn-primary">Upload & Extract</button>
+      <div id="status" class="status-info"></div>
+    </section>
+
+    <section class="card hidden" id="result-section">
+      <div class="annexure-type-badge">
+        <span id="annexureTypeBadge" class="badge-annexure-5">Annexure V - Quarterly Report</span>
+      </div>
+      <div class="extracted-data-box">
+        <h3>Extracted Data</h3>
+        <pre id="jsonOutput"></pre>
+      </div>
+      <div id="finalStatusMessage" class="status-success"></div>
+      <button id="newUploadBtn" class="btn-primary">New Upload</button>
+    </section>
+  </main>
+  <script src="/static/upload_3.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FRA Annexure Processing</title>
+  <link rel="stylesheet" href="/static/upload_2.css">
+</head>
+
+<body>
+  <header>
+    <h1>FRA Annexure Processing Portal</h1>
+    <div id="Dashboard_button"><a href="/"
+        style="display: inline-block; padding: 10px 20px; background-color: #3b82f6; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">Back
+        to Main Dashboard</a></div>
+  </header>
+
+  <main>
+    <section id="upload-section" class="card">
+      <h2>Upload & Extract Annexure Data</h2>
+      <p class="info-text">Upload Annexure II (Title for Forest Land) or Annexure III (Community Forest Rights). The
+        system will automatically detect the annexure type and store it in the appropriate table.</p>
+      <input id="fileInput" type="file" accept=".pdf" />
+      <button id="uploadBtn">Process PDF</button>
+      <p id="status" class="status-info"></p>
+    </section>
+
+    <section id="result-section" class="card hidden">
+      <h2>Processing Complete</h2>
+
+      <div class="annexure-type-badge">
+        <span id="annexureTypeBadge"></span>
+      </div>
+
+      <div class="extracted-data-box">
+        <h3>Extracted Data</h3>
+        <pre id="jsonOutput"></pre>
+      </div>
+
+      <p id="finalStatusMessage" class="status-success"></p>
+      <button id="newUploadBtn" class="btn-primary">Process Another Document</button>
+    </section>
+  </main>
+
+  <script src="/static/upload_2.js"></script>
+</body>
+
+</html>

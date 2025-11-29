@@ -1,0 +1,29 @@
+# Flask Framework
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# Database
+mysql-connector-python==8.2.0
+
+# PDF Processing
+pypdf==3.17.4
+
+# Google Cloud (for API services)
+google-api-core==2.15.0
+google-cloud-core==2.4.1
+
+# Geospatial/Mapping
+folium==0.15.1
+geopandas==0.14.1
+shapely==2.0.2
+
+# Data Processing
+pandas==2.1.4
+numpy==1.26.2
+
+# HTTP Requests
+requests==2.31.0
+
+# Utilities
+python-dotenv==1.0.0
+uuid==1.30

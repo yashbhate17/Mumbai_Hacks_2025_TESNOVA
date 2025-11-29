@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit District Search</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Apple HIG Theme -->
+    <link rel="stylesheet" href="/static/edit_search.css">
+</head>
+
+<body class="flex flex-col items-center justify-center p-4 sm:p-8 min-h-screen">
+    <div class="ambient-bg"></div>
+
+    <div class="container glass-panel w-full max-w-6xl p-8 sm:p-10 relative">
+
+        <!-- Header Section with Back Button -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+            <div>
+                <button onclick="window.location.href='/index#District'"
+                    style="display: inline-block; padding: 10px 20px; background-color: #3b82f6; color: white; text-decoration: none; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; margin-bottom: 16px;">
+                    Back to District Dashboard
+                </button>
+                <h2 class="text-3xl font-bold text-white tracking-tight">Edit District Search</h2>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section mb-8">
+            <h3 class="text-lg font-medium text-slate-300 mb-4">Search Parameters</h3>
+            <div class="flex flex-col md:flex-row gap-4">
+                <input type="text" id="districtInput" placeholder="Enter district name"
+                    class="flex-1 px-5 py-3 bg-white/5 border-none rounded-xl text-white placeholder-slate-500 focus:ring-2 focus:ring-blue-500 transition shadow-inner">
+
+                <input type="text" id="docIdInput" placeholder="Enter document ID"
+                    class="flex-1 px-5 py-3 bg-white/5 border-none rounded-xl text-white placeholder-slate-500 focus:ring-2 focus:ring-blue-500 transition shadow-inner">
+
+                <button onclick="searchDistrict()"
+                    class="bg-[#0A84FF] hover:bg-[#0071e3] text-white px-8 py-3 rounded-full font-semibold shadow-lg shadow-blue-500/20 transition-all duration-200">
+                    Search
+                </button>
+            </div>
+        </div>
+
+        <!-- Table Section -->
+        <div class="overflow-x-auto rounded-xl border border-white/5 bg-white/0">
+            <table id="districtTable" class="w-full text-left">
+                <thead>
+                    <tr>
+                        <th class="p-4">Doc ID</th>
+                        <th class="p-4">Claimer Name</th>
+                        <th class="p-4">Form Type</th>
+                        <th class="p-4">District Status</th>
+                        <th class="p-4">State</th>
+                        <th class="p-4">District</th>
+                        <th class="p-4">Tehsil</th>
+                        <th class="p-4">GP</th>
+                        <th class="p-4">Updated At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Rows populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Link JS -->
+    <script src="/static/edit_district_search.js"></script>
+</body>
+
+</html>

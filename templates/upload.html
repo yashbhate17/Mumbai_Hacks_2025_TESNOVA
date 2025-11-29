@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FRA Claim Vetting</title>
+  <link rel="stylesheet" href="/static/style_upload.css">
+  <script>
+    // Store session data to maintain login state
+    function goBackToVillageDashboard() {
+      // Redirect back to GP/Village dashboard with hash to trigger Village view
+      window.location.href = '/index#Village';
+    }
+  </script>
+</head>
+
+<body>
+  <header>
+    <h1>FRA File Vetting Portal</h1>
+    <div id="Dashboard_button">
+      <button onclick="goBackToVillageDashboard()"
+        style="display: inline-block; padding: 10px 20px; background-color: #3b82f6; color: white; text-decoration: none; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">
+        Back to GP Dashboard
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="upload-section" class="card">
+      <h2>Upload & Extract Claim Data</h2>
+      <input id="fileInput" type="file" accept=".pdf" />
+      <button id="uploadBtn">Process PDF</button>
+      <p id="status" class="status-info"></p>
+    </section>
+
+    <section id="vetting-section" class="card hidden">
+      <h2>Review & Decision</h2>
+      <p class="status-info">Please review the extracted data and decide the final status.</p>
+
+      <div class="extracted-data-box">
+        <h3>Extracted Data Preview</h3>
+        <pre id="jsonOutput"></pre>
+      </div>
+
+      <div class="decision-buttons">
+        <button id="acceptBtn" class="btn-success">Accept Claim</button>
+        <button id="rejectBtn" class="btn-danger">Reject Claim</button>
+      </div>
+
+      <div id="rejection-modal" class="modal hidden">
+        <div class="modal-content">
+          <h3>Reason for Rejection</h3>
+          <textarea id="rejection-reason"
+            placeholder="Enter detailed justification for rejecting this claim..."></textarea>
+          <div class="modal-actions">
+            <button id="submitRejectBtn" class="btn-danger">Finalize Rejection</button>
+            <button id="cancelRejectBtn" class="btn-muted">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="result-section" class="card hidden">
+      <h2>Final Status Submitted</h2>
+      <p id="finalStatusMessage" class="status-success"></p>
+    </section>
+  </main>
+
+  <script src="/static/script_upload.js"></script>
+</body>
+
+</html>

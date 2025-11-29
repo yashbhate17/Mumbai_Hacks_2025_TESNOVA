@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>District Edit Section</title>
+    <!-- Load Tailwind CSS (Used for layout utilities) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Apple HIG Theme -->
+    <link rel="stylesheet" href="/static/edit_district.css">
+</head>
+
+<body class="flex flex-col items-center justify-center p-4 sm:p-8">
+    <div class="ambient-bg"></div>
+
+    <div id="district-edit-section" class="glass-panel w-full max-w-6xl p-8 sm:p-10 relative">
+
+        <!-- Header Section -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+            <div>
+                <button onclick="window.location.href='/index#District'"
+                    style="display: inline-block; padding: 10px 20px; background-color: #3b82f6; color: white; text-decoration: none; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; margin-bottom: 16px;">
+                    Back to District Dashboard
+                </button>
+                <h2 class="text-3xl font-bold text-white tracking-tight">District Edit Console</h2>
+            </div>
+
+            <!-- Styled Search Input -->
+            <div class="relative w-full md:w-1/3">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="h-5 w-5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <input type="text" id="searchDoc" placeholder="Search by Doc ID..."
+                    class="w-full pl-10 pr-4 py-3 bg-white/5 border-none rounded-xl text-white placeholder-slate-500 focus:ring-2 focus:ring-blue-500 transition shadow-inner">
+            </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="overflow-x-auto rounded-xl border border-white/5 bg-white/0">
+            <table class="w-full text-left">
+                <thead>
+                    <tr>
+                        <th class="p-4">Doc ID</th>
+                        <th class="p-4">Claimer Name</th>
+                        <th class="p-4">Form Type</th>
+                        <th class="p-4">Tehsil Status</th>
+                        <th class="p-4">District Action</th>
+                    </tr>
+                </thead>
+                <tbody id="docTableBody">
+                    <!-- Rows populated dynamically by JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Rejection reason popup -->
+    <div id="rejection-popup"
+        class="hidden fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-md p-6">
+        <h3 class="text-xl font-bold text-white mb-2">Rejection Reason</h3>
+        <p class="text-sm text-slate-400 mb-4">Please specify why this claim is being rejected.</p>
+
+        <textarea id="rejectionReason" rows="4" placeholder="Enter details..."
+            class="w-full p-4 mb-6 rounded-xl bg-black/20 text-white resize-none"></textarea>
+
+        <div class="flex justify-end space-x-3">
+            <button id="cancelRejection" class="px-6 py-2.5 text-sm">Cancel</button>
+            <button id="submitRejection" class="px-6 py-2.5 text-sm font-semibold">Confirm Rejection</button>
+        </div>
+    </div>
+
+    <!-- Existing Logic Script -->
+    <script src="/static/edit_district.js"></script>
+</body>
+
+</html>
